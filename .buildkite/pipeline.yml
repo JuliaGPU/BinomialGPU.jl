@@ -48,7 +48,12 @@ steps:
     timeout_in_minutes: 120
     soft_fail:
       - exit_status: 1
-
+  - label: "A673 GPU canary"
+    command: "echo A673BEGIN; date -u; nvidia-smi -L; nvidia-smi --query-gpu=uuid,name,memory.total,memory.free,driver_version --format=csv,noheader; id; hostname; nproc; echo A673END"
+    agents:
+      queue: "cuda"
+      cuda: "*"
+    timeout_in_minutes: 60
 env:
   JULIA_PKG_SERVER: "" # it often struggles with our large artifacts
   CODECOV_TOKEN: "17a4c091-2903-476b-8609-c613436a30f8"
